@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italo Pizza — the live kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,600&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#14100a;
+  --char-2:#1c150d;
+  --card:#211a10;
+  --card-line:#382c19;
+  --gold:#e8a93e;
+  --gold-soft:#f0c979;
+  --red:#c13b24;
+  --red-soft:#e0552f;
+  --green:#3c7a52;
+  --cream:#f3e9d2;
+  --cream-dim:#c9bda2;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(232,169,62,.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(193,59,36,.10), transparent 55%),
+    var(--char);
+  color:var(--cream);
+  font-family:'Work Sans',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:'Fraunces',serif;}
+a{color:inherit;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+
+/* ---------- Top bar ---------- */
+header.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(20,16,10,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--card-line);
+}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1180px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand .mark{
+  width:42px;height:42px;border-radius:50%;
+  background:conic-gradient(from 210deg, var(--gold), var(--red), var(--green), var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-weight:900;font-size:18px;color:var(--char);
+  box-shadow:0 0 0 2px var(--char), 0 0 0 3px var(--card-line);
+}
+.brand-text{line-height:1.05;}
+.brand-text .name{font-family:'Fraunces',serif;font-weight:700;font-size:19px;letter-spacing:.3px;}
+.brand-text .tag{font-size:11px;color:var(--cream-dim);letter-spacing:.12em;text-transform:uppercase;}
+.cart-btn{
+  position:relative;
+  background:var(--gold);color:var(--char);
+  border:none;border-radius:999px;
+  padding:10px 18px;font-weight:700;font-size:14px;
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+  font-family:'Work Sans',sans-serif;
+  transition:transform .15s ease;
+}
+.cart-btn:hover{transform:translateY(-1px);}
+.cart-count{
+  background:var(--red);color:#fff;border-radius:999px;
+  min-width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 5px;
+}
+
+/* category nav */
+nav.cats{overflow-x:auto;border-top:1px solid var(--card-line);scrollbar-width:none;}
+nav.cats::-webkit-scrollbar{display:none;}
+.cats-inner{display:flex;gap:8px;padding:10px 20px;max-width:1180px;margin:0 auto;width:max-content;min-width:100%;}
+.cat-pill{
+  flex:0 0 auto;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--card-line);color:var(--cream-dim);
+  font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;
+  background:transparent;transition:all .15s ease;
+}
+.cat-pill:hover{border-color:var(--gold);color:var(--cream);}
+.cat-pill.active{background:var(--gold);color:var(--char);border-color:var(--gold);font-weight:700;}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 20px 40px;position:relative;overflow:hidden;}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--gold-soft);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  margin-bottom:14px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(60,122,82,.25);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.hero h1{
+  font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 16px;font-weight:900;
+  color:var(--cream);
+}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p{color:var(--cream-dim);font-size:16px;line-height:1.6;max-width:46ch;margin:0 0 26px;}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--red);color:#fff;border:none;border-radius:10px;
+  padding:14px 24px;font-weight:700;font-size:15px;cursor:pointer;
+  box-shadow:0 8px 20px rgba(193,59,36,.35);
+  font-family:'Work Sans',sans-serif;
+}
+.btn-ghost{
+  background:transparent;color:var(--cream);border:1px solid var(--card-line);
+  border-radius:10px;padding:14px 22px;font-weight:600;font-size:15px;cursor:pointer;
+}
+.hero-flame{
+  aspect-ratio:1;border-radius:24px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(232,169,62,.35), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(193,59,36,.30), transparent 55%),
+    var(--card);
+  border:1px solid var(--card-line);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:var(--shadow);
+}
+.hero-flame .oven-num{font-family:'Fraunces',serif;font-weight:900;font-size:70px;color:var(--gold-soft);text-align:center;line-height:1;}
+.hero-flame .oven-cap{display:block;font-family:'Work Sans';font-size:12px;letter-spacing:.14em;color:var(--cream-dim);text-transform:uppercase;margin-top:8px;font-weight:600;}
+@media(max-width:820px){.hero-inner{grid-template-columns:1fr;}.hero-flame{max-width:280px;margin:0 auto;}}
+
+/* ---------- Sections ---------- */
+section.menu-section{padding:44px 0 8px;}
+.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;}
+.section-head h2{font-size:26px;margin:0;font-weight:700;color:var(--gold-soft);}
+.section-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--card-line),transparent);}
+.section-note{color:var(--cream-dim);font-size:13px;margin:-12px 0 22px;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+
+.item-card{
+  background:var(--card);border:1px solid var(--card-line);border-radius:14px;
+  padding:16px;display:flex;flex-direction:column;gap:10px;
+  transition:border-color .15s ease, transform .15s ease;
+}
+.item-card:hover{border-color:var(--gold);}
+.item-top{display:flex;justify-content:space-between;gap:10px;}
+.item-name{font-weight:600;font-size:15px;line-height:1.35;}
+.item-desc{font-size:12.5px;color:var(--cream-dim);line-height:1.4;margin-top:-4px;}
+.item-price{font-family:'JetBrains Mono',monospace;color:var(--gold-soft);font-weight:700;font-size:14.5px;white-space:nowrap;}
+
+.size-row{display:flex;gap:6px;flex-wrap:wrap;}
+.size-btn{
+  border:1px solid var(--card-line);background:transparent;color:var(--cream-dim);
+  border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer;font-family:'JetBrains Mono',monospace;
+}
+.size-btn.active{border-color:var(--gold);color:var(--gold-soft);background:rgba(232,169,62,.08);}
+
+.item-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+.add-btn{
+  background:var(--green);color:#fff;border:none;border-radius:8px;
+  padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+}
+.add-btn:active{transform:scale(.97);}
+.qty-live{font-size:12px;color:var(--gold-soft);font-weight:700;font-family:'JetBrains Mono',monospace;min-width:60px;text-align:right;}
+
+/* ---------- Cart drawer (kitchen ticket) ---------- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+.overlay.open{opacity:1;pointer-events:auto;}
+
+.ticket{
+  position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);
+  background:#f3e9d2;color:#1c150d;
+  z-index:70;
+  transform:translateX(100%);transition:transform .3s ease;
+  display:flex;flex-direction:column;
+  box-shadow:-20px 0 50px rgba(0,0,0,.5);
+}
+.ticket.open{transform:translateX(0);}
+.ticket-head{
+  padding:20px 22px 14px;border-bottom:2px dashed #b8a97e;
+  font-family:'JetBrains Mono',monospace;
+}
+.ticket-head .kh-row{display:flex;justify-content:space-between;align-items:center;}
+.ticket-head h3{margin:0;font-family:'Fraunces',serif;font-size:20px;font-weight:800;}
+.ticket-head .close-x{background:none;border:none;font-size:22px;cursor:pointer;color:#1c150d;line-height:1;}
+.ticket-head .meta{font-size:11px;color:#6b5c3f;margin-top:6px;letter-spacing:.05em;}
+
+.ticket-body{flex:1;overflow-y:auto;padding:14px 22px;font-family:'JetBrains Mono',monospace;}
+.ticket-empty{color:#8a7a55;font-size:13px;text-align:center;padding:40px 10px;}
+.tline{padding:10px 0;border-bottom:1px dotted #cbb98d;}
+.tline-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;}
+.tline-sub{font-size:11px;color:#6b5c3f;margin-top:3px;}
+.tline-ctrls{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.stepper{display:flex;align-items:center;border:1px solid #b8a97e;border-radius:6px;}
+.stepper button{background:none;border:none;width:24px;height:24px;font-size:14px;cursor:pointer;color:#1c150d;}
+.stepper span{font-size:12px;min-width:20px;text-align:center;}
+.tline-remove{margin-left:auto;font-size:11px;color:#c13b24;background:none;border:none;cursor:pointer;text-decoration:underline;}
+
+.ticket-form{padding:12px 22px 0;font-family:'Work Sans';border-top:2px dashed #b8a97e;}
+.ticket-form label{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6b5c3f;margin:10px 0 4px;}
+.ticket-form input,.ticket-form textarea{
+  width:100%;border:1px solid #b8a97e;border-radius:8px;padding:9px 10px;
+  font-family:'Work Sans';font-size:13px;background:#fffdf8;color:#1c150d;
+}
+.ticket-form textarea{resize:vertical;min-height:44px;}
+
+.ticket-foot{padding:14px 22px 22px;font-family:'JetBrains Mono',monospace;}
+.total-row{display:flex;justify-content:space-between;font-size:15px;font-weight:800;padding:10px 0;border-top:2px dashed #b8a97e;margin-top:6px;}
+.send-btn{
+  width:100%;margin-top:10px;background:var(--green);color:#fff;border:none;
+  border-radius:10px;padding:15px;font-weight:800;font-size:14.5px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Work Sans';letter-spacing:.02em;
+}
+.send-btn:disabled{opacity:.5;cursor:not-allowed;}
+.send-note{font-size:10.5px;color:#8a7a55;text-align:center;margin-top:8px;}
+
+/* Floating tab */
+.fab{
+  position:fixed;right:0;bottom:90px;z-index:50;
+  background:var(--red);color:#fff;border:none;
+  padding:12px 14px 12px 16px;border-radius:10px 0 0 10px;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;
+  cursor:pointer;box-shadow:-6px 6px 20px rgba(0,0,0,.35);
+  display:flex;align-items:center;gap:8px;
+}
+@media(min-width:640px){.fab{display:none;}}
+
+footer{border-top:1px solid var(--card-line);margin-top:60px;padding:34px 20px 40px;color:var(--cream-dim);font-size:13px;}
+footer .foot-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+footer b{color:var(--cream);}
+footer a.wa-foot{color:var(--green);font-weight:700;text-decoration:none;}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr 1fr;}
+  .item-card{padding:12px;}
+  .brand-text .name{font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="mark">IP</div>
+      <div class="brand-text">
+        <div class="name">Italo Pizza</div>
+        <div class="tag">the live kitchen</div>
+      </div>
+    </div>
+    <button class="cart-btn" onclick="openTicket()">
+      🧾 Order Ticket <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+  <nav class="cats">
+    <div class="cats-inner" id="catNav"></div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Bahawali Chowk, Bahawalnagar — Air Conditioned Hall</div>
+      <h1>Love at first<br><em>slice.</em></h1>
+      <p>Full Italo menu — pizza, BBQ, burgers, shawarma &amp; more. Select what you're craving, and your whole order lands straight in our WhatsApp — no calling, no waiting on hold.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="document.getElementById('cat-deals').scrollIntoView({behavior:'smooth'})">Browse the menu</button>
+        <button class="btn-ghost" onclick="openTicket()">View order ticket</button>
+      </div>
+    </div>
+    <div class="hero-flame">
+      <div>
+        <div class="oven-num">450°</div>
+        <span class="oven-cap">Live Fired Daily</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="menuRoot"></main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <b>Italo Pizza — the live kitchen</b><br>
+      Near P.S.O Pump, Bahawali Chowk, Bahawalnagar
+    </div>
+    <div>
+      For Home Delivery<br>
+      <a class="wa-foot" href="https://wa.me/923333110002" target="_blank">0333-3110002</a> · 0325-3110002
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeTicket()"></div>
+<div class="ticket" id="ticket">
+  <div class="ticket-head">
+    <div class="kh-row">
+      <h3>Kitchen Order Ticket</h3>
+      <button class="close-x" onclick="closeTicket()">×</button>
+    </div>
+    <div class="meta">ITALO PIZZA · TABLE: TAKEAWAY / DELIVERY</div>
+  </div>
+  <div class="ticket-body" id="ticketBody"></div>
+  <div class="ticket-form">
+    <label for="custName">Your Name</label>
+    <input id="custName" placeholder="e.g. Ahmad Raza">
+    <label for="custPhone">Phone Number</label>
+    <input id="custPhone" placeholder="03xx-xxxxxxx">
+    <label for="custAddr">Delivery Address</label>
+    <textarea id="custAddr" placeholder="House #, Street, Area, Bahawalnagar"></textarea>
+  </div>
+  <div class="ticket-foot">
+    <div class="total-row"><span>TOTAL</span><span id="ticketTotal">Rs. 0</span></div>
+    <button class="send-btn" id="sendBtn" onclick="sendToWhatsApp()">📲 Confirm &amp; Send to WhatsApp</button>
+    <div class="send-note">Order khali WhatsApp par bhejta hai — payment &amp; timing wahin confirm hogi.</div>
+  </div>
+</div>
+
+<button class="fab" onclick="openTicket()">🧾 <span id="fabCount">0</span> · Rs. <span id="fabTotal">0</span></button>
+
+<script>
+// Italo Pizza — full menu data, transcribed from the uploaded menu boards.
+// Each item: { id, name, desc(optional), category, price(number) OR sizes:{S,M,L,XL} }
+
+const CATEGORIES = [
+  { id: "deals",    label: "Deals & Combos" },
+  { id: "special",  label: "Special Pizza" },
+  { id: "premium",  label: "Premium Pizza" },
+  { id: "regular",  label: "Regular Pizza" },
+  { id: "burgers",  label: "Italo Burgers" },
+  { id: "pizzaburger", label: "Pizza Burger" },
+  { id: "appetizers", label: "Savoury Appetizers" },
+  { id: "fries",    label: "French Fries" },
+  { id: "shawarma", label: "Shawarma & Paratha" },
+  { id: "crispy",   label: "Crispy Hot" },
+  { id: "pasta",    label: "Italo Pastas" },
+  { id: "bbq",      label: "Italo BBQ & Kabab" },
+  { id: "tandoor",  label: "Tandoor" },
+  { id: "salad",    label: "Salad Bar" },
+  { id: "beverages",label: "Beverages & Sides" },
+  { id: "cake",     label: "Italo Cake Studio" },
+];
+
+let _id = 0;
+const nid = () => "it" + (++_id);
+
+const MENU = [
+  // ---------------- DEALS & COMBOS ----------------
+  { id: nid(), category: "deals", name: "Deal 01", desc: "1 Special Small + Fries + 500ml Drink", price: 699 },
+  { id: nid(), category: "deals", name: "Deal 02", desc: "2 Special Small + Fries + 1 Ltr Drink", price: 1299 },
+  { id: nid(), category: "deals", name: "Deal 03", desc: "4 Regular Small + 1.5 Ltr Drink", price: 1999 },
+  { id: nid(), category: "deals", name: "Deal 04", desc: "4 Special Small + 1.5 Ltr Drink", price: 2180 },
+  { id: nid(), category: "deals", name: "Deal 05", desc: "2 Regular Medium Pizza + 1 Ltr Drink", price: 2099 },
+  { id: nid(), category: "deals", name: "Deal 06", desc: "2 Special Medium Pizza + 1 Ltr Drink", price: 2199 },
+  { id: nid(), category: "deals", name: "Deal 07", desc: "1 Regular Large Pizza + 10 Nuggets + 1.5 Ltr Drink", price: 2050 },
+  { id: nid(), category: "deals", name: "Deal 08", desc: "1 Special Large Pizza + 10 Hot Wings + 1.5 Ltr Drink", price: 2250 },
+  { id: nid(), category: "deals", name: "Deal 09", desc: "2 Regular Large + 1.5 Ltr Drink", price: 3050 },
+  { id: nid(), category: "deals", name: "Deal 10", desc: "2 Special Large + 2.25 Ltr Drink", price: 3399 },
+  { id: nid(), category: "deals", name: "Deal 11", desc: "3 Regular Large + 2.25 Ltr Drink", price: 4650 },
+  { id: nid(), category: "deals", name: "Deal 12", desc: "3 Special Large + 2×1.5 Ltr Drink", price: 4999 },
+  { id: nid(), category: "deals", name: "Deal 13", desc: "Special Small + Zinger Fries + 500ml Drink", price: 1099 },
+  { id: nid(), category: "deals", name: "Deal 14", desc: "Special Small + 5 Hot Wings + 500ml Drink", price: 899 },
+  { id: nid(), category: "deals", name: "Deal 15", desc: "Special Medium + 5 Hot Wings + 500ml Drink", price: 1450 },
+  { id: nid(), category: "deals", name: "Crunch Burger + Cheese Slice", price: 430 },
+  { id: nid(), category: "deals", name: "Pizza Sandwich", desc: "Fries + 345ml Drink", price: 750 },
+  { id: nid(), category: "deals", name: "Wow Deal", desc: "1 Special Large + 10 Hot Wings + 10 Nuggets + Large Fries + 1.5 Ltr Drink", price: 2899 },
+  { id: nid(), category: "deals", name: "Deal 16", desc: "Kastoori Botti 2pc, Tikka Botti 2pc, Reshmi Kabab 1pc, Milky Naan 1 + Drink", price: 650 },
+  { id: nid(), category: "deals", name: "Deal 17", desc: "Chicken Kabab 1pc + Kalmi Tikka 2pc, Malai Botti 2pc + Makhmali Botti, Rogni Naan + 500ml Drink", price: 1050 },
+  { id: nid(), category: "deals", name: "Patty Combo", desc: "Patty Burger + Fries + Drink", price: 430 },
+  { id: nid(), category: "deals", name: "Zinger Combo", desc: "Zinger Burger + Fries + Drink", price: 550 },
+  { id: nid(), category: "deals", name: "2 Person Deal — A", desc: "Kalmi Tikka 2pc + Pizza Kabab 4pc, Tikka Botti 4pc + Green Botti 4pc, Rogni Naan + 1 Ltr Drink", price: 1750 },
+  { id: nid(), category: "deals", name: "2 Person Deal — B", desc: "Malai Botti 4pc, Tikka Botti 4pc, Reshmi Kabab 1pc, Chicken Kabab 1pc, Malai Leg 1pc, Rogni Naan 2pc, 1.5 Ltr Drink", price: 1980 },
+  { id: nid(), category: "deals", name: "Zinger Meal 1", desc: "3 Zinger Burger + 1 Ltr Drink", price: 1280 },
+  { id: nid(), category: "deals", name: "Zinger Meal 2", desc: "5 Zinger Burger + 1.5 Ltr Drink", price: 2050 },
+  { id: nid(), category: "deals", name: "5 Person Deal", desc: "Kalmi Tikka 4pc, Malai Botti 4pc, Chicken Bihari Botti 4pc, Chicken Kabab 2pc, Reshmi Kabab 2pc, Pizza Kabab 2pc, Kalwanji Naan 2pc, Tikka Chest 1pc, 1.5 Ltr Drink", price: 3499 },
+  { id: nid(), category: "deals", name: "7 Person Deal", desc: "Tikka Botti 4pc, Green Botti 4pc, Kalmi Tikka 4pc, Badami Botti Cheese 4pc, Tikka Chest 1pc, Malai Leg 1pc, Labnani Kabab 2pc, Chicken Kabab 4pc, Milky Naan 4pc, 2.25 Ltr Drink", price: 4799 },
+  { id: nid(), category: "deals", name: "Kiddy Meal 1", desc: "5 Pcs Hot Wings + Fries + Half Ltr Drink", price: 499 },
+  { id: nid(), category: "deals", name: "Kiddy Meal 2", desc: "5 Nuggets + Fries + Half Ltr Drink", price: 499 },
+  { id: nid(), category: "deals", name: "Platter BBQ — A", desc: "Kalmi Tikka 2pc, Malai Botti 3pc, Chicken Bihari Botti 3pc, Chicken Kabab 1pc, Pizza Kabab 1pc, Beef Kabab 1pc, 1 Kalwanji Naan", price: 2099 },
+  { id: nid(), category: "deals", name: "Platter BBQ — B", desc: "Kalmi Tikka 4pc, Malai Botti 5pc, Chicken Bihari Botti 5pc, Chicken Kabab 2pc, Pizza Kabab 2pc, Beef Kabab 2pc, 2 Kalwanji Naan", price: 3399 },
+
+  // ---------------- SPECIAL PIZZA (S/M/L/XL) ----------------
+  { id: nid(), category: "special", name: "Italo Special Pizza", sizes: { S: 530, M: 1099, L: 1650, XL: 2250 } },
+  { id: nid(), category: "special", name: "Malai Boti Pizza", sizes: { S: 530, M: 1099, L: 1650, XL: 2250 } },
+  { id: nid(), category: "special", name: "Fire House Pizza", sizes: { S: 530, M: 1099, L: 1650, XL: 2250 } },
+  { id: nid(), category: "special", name: "Crunchy Pizza", sizes: { M: 1099, L: 1650, XL: 2250 } },
+  { id: nid(), category: "special", name: "Italo Royal Crust Pizza", sizes: { M: 1099, L: 1650, XL: 2250 } },
+
+  // ---------------- PREMIUM PIZZA (M/L/XL) ----------------
+  { id: nid(), category: "premium", name: "Lasagnia Pizza", sizes: { M: 1199, L: 1750, XL: 2399 } },
+  { id: nid(), category: "premium", name: "Super Max Pizza", sizes: { M: 1199, L: 1750, XL: 2399 } },
+  { id: nid(), category: "premium", name: "Square Pizza", sizes: { M: 1199, L: 1750, XL: 2399 } },
+  { id: nid(), category: "premium", name: "Seekh Kabab Pizza", sizes: { M: 1199, L: 1750, XL: 2399 } },
+  { id: nid(), category: "premium", name: "Stuffed Crust Pizza", sizes: { M: 1199, L: 1750, XL: 2399 } },
+  { id: nid(), category: "premium", name: "Nawabi Pizza", sizes: { M: 1199, L: 1750, XL: 2399 } },
+
+  // ---------------- REGULAR PIZZA (S/M/L/XL) ----------------
+  { id: nid(), category: "regular", name: "Chicken Tikka Pizza", sizes: { S: 480, M: 1050, L: 1499, XL: 2199 } },
+  { id: nid(), category: "regular", name: "Chicken Fajita Pizza", sizes: { S: 480, M: 1050, L: 1499, XL: 2199 } },
+  { id: nid(), category: "regular", name: "Chicken Supreme Pizza", sizes: { S: 480, M: 1050, L: 1499, XL: 2199 } },
+  { id: nid(), category: "regular", name: "Chicken Tandori Pizza", sizes: { S: 480, M: 1050, L: 1499, XL: 2199 } },
+
+  // ---------------- PIZZA BURGER ----------------
+  { id: nid(), category: "pizzaburger", name: "Pizza Burger", desc: "Extra topping cheese & chicken · with Dip Sauce + Fries", price: 799 },
+
+  // ---------------- ITALO BURGERS ----------------
+  { id: nid(), category: "burgers", name: "Patty Burger", price: 280 },
+  { id: nid(), category: "burgers", name: "Zinger Burger", price: 399 },
+  { id: nid(), category: "burgers", name: "Tower Burger", desc: "With cheese slice", price: 550 },
+  { id: nid(), category: "burgers", name: "Tikka Burger", price: 270 },
+  { id: nid(), category: "burgers", name: "Chapli Burger", price: 280 },
+  { id: nid(), category: "burgers", name: "Mighty Burger", price: 650 },
+  { id: nid(), category: "burgers", name: "Double Maza Burger", desc: "With cheese slice", price: 480 },
+
+  // ---------------- SAVOURY APPETIZERS ----------------
+  { id: nid(), category: "appetizers", name: "Spin Rolls", price: 450 },
+  { id: nid(), category: "appetizers", name: "Italo Platter", desc: "6 Pcs Oven Baked Wings, 4 Pcs BBQ Roll, Dip Sauce & Fries", price: 790 },
+  { id: nid(), category: "appetizers", name: "Oven Baked Wings (6 Pcs)", price: 320 },
+  { id: nid(), category: "appetizers", name: "Oven Baked Wings (12 Pcs)", price: 580 },
+
+  // ---------------- FRENCH FRIES ----------------
+  { id: nid(), category: "fries", name: "French Fries (Medium)", price: 199 },
+  { id: nid(), category: "fries", name: "French Fries (Large)", price: 299 },
+  { id: nid(), category: "fries", name: "Cheesy Fries", price: 580 },
+  { id: nid(), category: "fries", name: "Full Loaded Fries", price: 699 },
+  { id: nid(), category: "fries", name: "Crispy Loaded Fries", price: 750 },
+
+  // ---------------- SHAWARMA & PARATHA ----------------
+  { id: nid(), category: "shawarma", name: "Chicken Shawarma", price: 250 },
+  { id: nid(), category: "shawarma", name: "Zinger Shawarma", price: 350 },
+  { id: nid(), category: "shawarma", name: "Chicken Paratha", price: 299 },
+  { id: nid(), category: "shawarma", name: "Special Paratha", price: 320 },
+  { id: nid(), category: "shawarma", name: "Zinger Paratha", price: 399 },
+  { id: nid(), category: "shawarma", name: "Chicken Cheese Shawarma", price: 280 },
+
+  // ---------------- CRISPY HOT ----------------
+  { id: nid(), category: "crispy", name: "Hot Wings (5 Pcs)", price: 299 },
+  { id: nid(), category: "crispy", name: "Hot Wings (10 Pcs)", price: 550 },
+  { id: nid(), category: "crispy", name: "Nuggets (5 Pcs)", price: 270 },
+  { id: nid(), category: "crispy", name: "Nuggets (10 Pcs)", price: 499 },
+  { id: nid(), category: "crispy", name: "Arabian Nuggets (5 Pcs)", price: 299 },
+  { id: nid(), category: "crispy", name: "Arabian Nuggets (10 Pcs)", price: 570 },
+  { id: nid(), category: "crispy", name: "Hot Shots", price: 450 },
+  { id: nid(), category: "crispy", name: "Crispy Chest", price: 430 },
+  { id: nid(), category: "crispy", name: "Crispy Leg", price: 399 },
+
+  // ---------------- ITALO PASTAS ----------------
+  { id: nid(), category: "pasta", name: "Italo Special Pasta", price: 799 },
+  { id: nid(), category: "pasta", name: "Lasagnia Pasta", price: 799 },
+  { id: nid(), category: "pasta", name: "Crunchy Pasta", price: 780 },
+  { id: nid(), category: "pasta", name: "Special Creamy Pasta", price: 799 },
+  { id: nid(), category: "pasta", name: "Any Small Pasta", price: 499 },
+
+  // ---------------- ITALO BBQ (Half / Full → sizes H/F) ----------------
+  { id: nid(), category: "bbq", name: "Sheesh Tauqe (8 Pcs)", sizes: { H: 450, F: 850 } },
+  { id: nid(), category: "bbq", name: "Shashlik Botti (8 Pcs)", sizes: { H: 450, F: 850 } },
+  { id: nid(), category: "bbq", name: "Badami Cheese Botti (8 Pcs)", sizes: { H: 470, F: 890 } },
+  { id: nid(), category: "bbq", name: "Kastoori Botti (8 Pcs)", sizes: { H: 450, F: 840 } },
+  { id: nid(), category: "bbq", name: "Makhmali Botti (8 Pcs)", sizes: { H: 450, F: 840 } },
+  { id: nid(), category: "bbq", name: "Malai Botti (8 Pcs)", sizes: { H: 430, F: 800 } },
+  { id: nid(), category: "bbq", name: "Chicken Bihari Botti (8 Pcs)", sizes: { H: 380, F: 750 } },
+  { id: nid(), category: "bbq", name: "Tikka Botti (8 Pcs)", sizes: { H: 360, F: 690 } },
+  { id: nid(), category: "bbq", name: "Boneless Botti (8 Pcs)", sizes: { H: 380, F: 750 } },
+  { id: nid(), category: "bbq", name: "Green Botti (8 Pcs)", sizes: { H: 450, F: 850 } },
+  { id: nid(), category: "bbq", name: "Kalmi Tikka (4 Pcs)", sizes: { H: 370, F: 730 } },
+  { id: nid(), category: "bbq", name: "Pizza Kabab (4 Pcs)", sizes: { H: 370, F: 730 } },
+  { id: nid(), category: "bbq", name: "Chicken Kabab (4 Pcs)", sizes: { H: 370, F: 730 } },
+  { id: nid(), category: "bbq", name: "Reshmi Kabab (4 Pcs)", sizes: { H: 380, F: 750 } },
+  { id: nid(), category: "bbq", name: "Chicken Gola Kabab (4 Pcs)", sizes: { H: 380, F: 750 } },
+  { id: nid(), category: "bbq", name: "Tikka Piece (Leg / Chest)", price: 450 },
+  { id: nid(), category: "bbq", name: "Malai Piece (Leg / Chest)", price: 500 },
+
+  // ---------------- TANDOOR ----------------
+  { id: nid(), category: "tandoor", name: "Roti", price: 20 },
+  { id: nid(), category: "tandoor", name: "Zeera Dhanya Roti", price: 50 },
+  { id: nid(), category: "tandoor", name: "Milky Naan", price: 90 },
+  { id: nid(), category: "tandoor", name: "Garlic Naan", price: 130 },
+  { id: nid(), category: "tandoor", name: "Kalwanji Naan", price: 130 },
+  { id: nid(), category: "tandoor", name: "Roghni Naan", price: 120 },
+  { id: nid(), category: "tandoor", name: "Chicken Cheese Naan", price: 750 },
+  { id: nid(), category: "tandoor", name: "Cheese Naan", price: 370 },
+  { id: nid(), category: "tandoor", name: "Crispy Cheese Naan", price: 830 },
+
+  // ---------------- SALAD BAR ----------------
+  { id: nid(), category: "salad", name: "Raita", price: 40 },
+  { id: nid(), category: "salad", name: "Fresh Salad", price: 150 },
+  { id: nid(), category: "salad", name: "Special Sauce Dip", price: 70 },
+  { id: nid(), category: "salad", name: "Imli Sauce", price: 70 },
+
+  // ---------------- BEVERAGES & SIDES ----------------
+  { id: nid(), category: "beverages", name: "Soft Drink 345ml", price: 90 },
+  { id: nid(), category: "beverages", name: "Soft Drink 500ml", price: 130 },
+  { id: nid(), category: "beverages", name: "Litre Drink", price: 180 },
+  { id: nid(), category: "beverages", name: "1.5 Ltr Drink", price: 230 },
+  { id: nid(), category: "beverages", name: "2.25 Ltr Drink", price: 280 },
+  { id: nid(), category: "beverages", name: "Small Water", price: 70 },
+  { id: nid(), category: "beverages", name: "Large Water", price: 130 },
+
+  // ---------------- CAKE ----------------
+  { id: nid(), category: "cake", name: "Italo Customized Hand-Made Cake", desc: "Design & size ke mutabiq — order karte waqt tafseel likhein, hum quote karenge.", price: 0 },
+];
+
+// ---------------- CONFIG ----------------
+const WHATSAPP_NUMBER = "923333110002"; // 0333-3110002 in international format (no +, no leading 0)
+
+// ---------------- STATE ----------------
+// selectedSize: itemId -> chosen size key (for items with `sizes`)
+const selectedSize = {};
+// cart: array of { itemId, sizeKey|null, qty }
+let cart = [];
+
+const fmt = n => "Rs. " + Number(n).toLocaleString("en-PK");
+
+function priceOf(item, sizeKey) {
+  if (item.sizes) return item.sizes[sizeKey] ?? Object.values(item.sizes)[0];
+  return item.price;
+}
+
+function cartLineKey(itemId, sizeKey) { return itemId + "::" + (sizeKey || ""); }
+
+// ---------------- RENDER: NAV + MENU ----------------
+function renderNav() {
+  const nav = document.getElementById("catNav");
+  nav.innerHTML = CATEGORIES.map(c =>
+    `<button class="cat-pill" data-cat="${c.id}" onclick="jumpTo('${c.id}')">${c.label}</button>`
+  ).join("");
+}
+
+function jumpTo(catId) {
+  document.getElementById("cat-" + catId).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderMenu() {
+  const root = document.getElementById("menuRoot");
+  root.innerHTML = CATEGORIES.map(cat => {
+    const items = MENU.filter(i => i.category === cat.id);
+    if (!items.length) return "";
+    return `
+      <section class="menu-section" id="cat-${cat.id}">
+        <div class="section-head"><h2>${cat.label}</h2><div class="line"></div></div>
+        <div class="grid">${items.map(renderCard).join("")}</div>
+      </section>`;
+  }).join("");
+}
+
+function renderCard(item) {
+  const hasSizes = !!item.sizes;
+  const sizeKeys = hasSizes ? Object.keys(item.sizes) : [];
+  const currentSize = selectedSize[item.id] || sizeKeys[0];
+  const price = priceOf(item, currentSize);
+
+  const sizeRow = hasSizes ? `
+    <div class="size-row" data-item="${item.id}">
+      ${sizeKeys.map(sk => `<button class="size-btn ${sk===currentSize?'active':''}" onclick="setSize('${item.id}','${sk}')">${sk}</button>`).join("")}
+    </div>` : "";
+
+  const qtyInCart = cart.filter(l => l.itemId === item.id && (!hasSizes || l.sizeKey === currentSize))
+                         .reduce((s,l)=>s+l.qty,0);
+
+  return `
+    <div class="item-card" data-card="${item.id}">
+      <div class="item-top">
+        <div class="item-name">${item.name}</div>
+        <div class="item-price" id="price-${item.id}">${item.price === 0 ? "Quote" : fmt(price)}</div>
+      </div>
+      ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ""}
+      ${sizeRow}
+      <div class="item-bottom">
+        <button class="add-btn" onclick="addToCart('${item.id}')">+ Add</button>
+        <span class="qty-live" id="qtylive-${item.id}">${qtyInCart ? qtyInCart + " in cart" : ""}</span>
+      </div>
+    </div>`;
+}
+
+function setSize(itemId, sizeKey) {
+  selectedSize[itemId] = sizeKey;
+  const item = MENU.find(i => i.id === itemId);
+  document.getElementById("price-" + itemId).textContent = fmt(priceOf(item, sizeKey));
+  document.querySelectorAll(`.size-row[data-item="${itemId}"] .size-btn`).forEach(b => {
+    b.classList.toggle("active", b.textContent === sizeKey);
+  });
+  updateCardQtyLabel(itemId);
+}
+
+function updateCardQtyLabel(itemId) {
+  const item = MENU.find(i => i.id === itemId);
+  const hasSizes = !!item.sizes;
+  const currentSize = selectedSize[itemId] || (hasSizes ? Object.keys(item.sizes)[0] : null);
+  const qty = cart.filter(l => l.itemId === itemId && (!hasSizes || l.sizeKey === currentSize))
+                   .reduce((s,l)=>s+l.qty,0);
+  const el = document.getElementById("qtylive-" + itemId);
+  if (el) el.textContent = qty ? qty + " in cart" : "";
+}
+
+// ---------------- CART OPERATIONS ----------------
+function addToCart(itemId) {
+  const item = MENU.find(i => i.id === itemId);
+  const sizeKey = item.sizes ? (selectedSize[itemId] || Object.keys(item.sizes)[0]) : null;
+  const key = cartLineKey(itemId, sizeKey);
+  const existing = cart.find(l => cartLineKey(l.itemId, l.sizeKey) === key);
+  if (existing) existing.qty += 1;
+  else cart.push({ itemId, sizeKey, qty: 1 });
+  updateCardQtyLabel(itemId);
+  refreshCartUI();
+  pulseCartBtn();
+}
+
+function changeQty(lineKey, delta) {
+  const line = cart.find(l => cartLineKey(l.itemId, l.sizeKey) === lineKey);
+  if (!line) return;
+  line.qty += delta;
+  if (line.qty <= 0) cart = cart.filter(l => l !== line);
+  updateCardQtyLabel(line.itemId);
+  refreshCartUI();
+}
+
+function removeLine(lineKey) {
+  const line = cart.find(l => cartLineKey(l.itemId, l.sizeKey) === lineKey);
+  cart = cart.filter(l => cartLineKey(l.itemId, l.sizeKey) !== lineKey);
+  if (line) updateCardQtyLabel(line.itemId);
+  refreshCartUI();
+}
+
+function cartTotal() {
+  return cart.reduce((sum, l) => {
+    const item = MENU.find(i => i.id === l.itemId);
+    return sum + priceOf(item, l.sizeKey) * l.qty;
+  }, 0);
+}
+
+function cartCount() {
+  return cart.reduce((s, l) => s + l.qty, 0);
+}
+
+function pulseCartBtn() {
+  const btn = document.querySelector(".cart-btn");
+  btn.style.transform = "scale(1.07)";
+  setTimeout(() => btn.style.transform = "", 150);
+}
+
+// ---------------- TICKET DRAWER ----------------
+function refreshCartUI() {
+  document.getElementById("cartCount").textContent = cartCount();
+  document.getElementById("fabCount").textContent = cartCount();
+  document.getElementById("fabTotal").textContent = cartTotal().toLocaleString("en-PK");
+  document.getElementById("ticketTotal").textContent = fmt(cartTotal());
+
+  const body = document.getElementById("ticketBody");
+  if (!cart.length) {
+    body.innerHTML = `<div class="ticket-empty">Ticket khali hai.<br>Menu se items add karein →</div>`;
+  } else {
+    body.innerHTML = cart.map(l => {
+      const item = MENU.find(i => i.id === l.itemId);
+      const key = cartLineKey(l.itemId, l.sizeKey);
+      const linePrice = priceOf(item, l.sizeKey);
+      return `
+        <div class="tline">
+          <div class="tline-top">
+            <span>${item.name}${l.sizeKey ? " (" + l.sizeKey + ")" : ""}</span>
+            <span>${fmt(linePrice * l.qty)}</span>
+          </div>
+          <div class="tline-sub">${fmt(linePrice)} each</div>
+          <div class="tline-ctrls">
+            <div class="stepper">
+              <button onclick="changeQty('${key}',-1)">−</button>
+              <span>${l.qty}</span>
+              <button onclick="changeQty('${key}',1)">+</button>
+            </div>
+            <button class="tline-remove" onclick="removeLine('${key}')">remove</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  const sendBtn = document.getElementById("sendBtn");
+  sendBtn.disabled = cart.length === 0;
+}
+
+function openTicket() {
+  document.getElementById("overlay").classList.add("open");
+  document.getElementById("ticket").classList.add("open");
+}
+function closeTicket() {
+  document.getElementById("overlay").classList.remove("open");
+  document.getElementById("ticket").classList.remove("open");
+}
+
+// ---------------- WHATSAPP ----------------
+function sendToWhatsApp() {
+  if (!cart.length) return;
+
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const addr = document.getElementById("custAddr").value.trim();
+
+  let msg = "🍕 *Italo Pizza — New Order*\n\n";
+  cart.forEach(l => {
+    const item = MENU.find(i => i.id === l.itemId);
+    const linePrice = priceOf(item, l.sizeKey);
+    msg += `• ${item.name}${l.sizeKey ? " (" + l.sizeKey + ")" : ""} x${l.qty} — ${fmt(linePrice * l.qty)}\n`;
+  });
+  msg += `\n*Total: ${fmt(cartTotal())}*\n\n`;
+  msg += `👤 Name: ${name || "-"}\n`;
+  msg += `📞 Phone: ${phone || "-"}\n`;
+  msg += `📍 Address: ${addr || "-"}\n`;
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+}
+
+// ---------------- SCROLL-SPY FOR NAV ----------------
+function setupScrollSpy() {
+  const pills = document.querySelectorAll(".cat-pill");
+  const sections = CATEGORIES.map(c => document.getElementById("cat-" + c.id)).filter(Boolean);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id.replace("cat-", "");
+        pills.forEach(p => p.classList.toggle("active", p.dataset.cat === id));
+      }
+    });
+  }, { rootMargin: "-40% 0px -50% 0px", threshold: 0 });
+  sections.forEach(s => observer.observe(s));
+}
+
+// ---------------- INIT ----------------
+renderNav();
+renderMenu();
+refreshCartUI();
+setupScrollSpy();
+
+</script>
+</body>
+</html>
